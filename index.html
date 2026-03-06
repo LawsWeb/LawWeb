@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#030303]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAW1X | Esports Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#00f0ff',
+                            dark: '#050505',
+                            card: '#0a0a0c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* HIDE DEFAULT CURSOR (Desktop only) */
+        @media (pointer: fine) {
+            * { cursor: none !important; }
+        }
+
+        body { color: #a1a1aa; overflow-x: hidden; }
+        .text-glow { text-shadow: 0 0 20px rgba(0, 240, 255, 0.6); }
+        .box-glow:hover { box-shadow: 0 0 20px rgba(0, 240, 255, 0.2); border-color: #00f0ff; }
+        .glass-panel { background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 10px; }
+        
+        /* Grid Background Pattern */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Custom Cursor Styling */
+        #cursor-dot {
+            width: 6px; height: 6px; background-color: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff; transition: transform 0.1s ease-out;
+        }
+        #cursor-ring {
+            width: 30px; height: 30px; border: 1px solid rgba(0, 240, 255, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-hover #cursor-ring {
+            width: 45px; height: 45px; border-color: #00f0ff; background-color: rgba(0, 240, 255, 0.1);
+        }
+        
+        /* Disable custom cursor on mobile */
+        @media (pointer: coarse) {
+            #cursor-dot, #cursor-ring { display: none !important; }
+        }
+
+        /* Timeline Gradient */
+        .timeline-line {
+            background: linear-gradient(to bottom, #00f0ff 0%, rgba(0, 240, 255, 0.2) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative bg-grid selection:bg-brand-blue selection:text-black">
+
+    <div id="cursor-dot" class="fixed rounded-full pointer-events-none z-[100] mix-blend-screen -translate-x-1/2 -translate-y-1/2"></div>
+    <div id="cursor-ring" class="fixed rounded-full pointer-events-none z-[99] mix-blend-screen -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out"></div>
+
+    <div id="admin-sidebar" class="fixed top-0 right-0 h-full w-80 glass-panel border-l border-brand-blue/30 shadow-[0_0_30px_rgba(0,240,255,0.15)] transform translate-x-full transition-transform duration-500 z-50 flex flex-col p-8">
+        <h2 class="text-2xl font-heading font-bold text-white mb-2 tracking-wider">SYSTEM.ADMIN</h2>
+        <div class="h-1 w-12 bg-brand-blue mb-6 shadow-[0_0_10px_#00f0ff]"></div>
+        <p class="text-xs text-brand-blue mb-6 uppercase tracking-widest animate-pulse">Awaiting Authorization...</p>
+        <input type="password" id="admin-code" placeholder="ACCESS CODE" class="interactive-el w-full p-4 rounded bg-black/60 border border-slate-700 text-white font-heading tracking-wider focus:outline-none focus:border-brand-blue transition-all mb-4">
+        <button id="admin-login-btn" class="interactive-el w-full bg-brand-blue/10 hover:bg-brand-blue hover:text-black border border-brand-blue text-brand-blue font-heading font-bold py-3 px-4 rounded transition-all duration-300 uppercase tracking-widest shadow-[inset_0_0_15px_rgba(0,240,255,0.1)]">Initialize</button>
+        <p id="admin-error" class="text-red-500 text-xs mt-3 hidden font-heading tracking-wider uppercase">Access Denied.</p>
+        <button id="close-sidebar" class="interactive-el mt-auto text-slate-500 hover:text-brand-blue text-xs uppercase tracking-widest transition-colors">Abort Sequence</button>
+    </div>
+
+    <header class="relative min-h-[85vh] flex flex-col justify-center items-center text-center px-6 border-b border-white/5 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div data-aos="fade-down" data-aos-duration="1000" class="z-10 mt-10">
+            <span class="text-brand-blue font-heading font-bold tracking-[0.4em] uppercase text-xs md:text-sm mb-6 block">Operations / Structure / Culture</span>
+            <h1 class="text-7xl md:text-9xl font-heading font-bold text-white mb-4 tracking-tighter text-glow uppercase">LAW1X</h1>
+            <h2 class="text-xl md:text-3xl font-light text-slate-300 mb-10 tracking-[0.2em] uppercase">Esports Operations Leader</h2>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-xs md:text-sm font-heading tracking-widest uppercase text-slate-400">
+                <span class="interactive-el flex items-center gap-3 border border-white/10 px-6 py-3 rounded glass-panel hover:border-brand-blue/50 hover:text-brand-blue transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span> Queensland, AUS
+                </span>
+                <a href="mailto:rlawr24@gmail.com" class="interactive-el flex items-center gap-3 border border-white/10 px-6 py-3 rounded glass-panel hover:border-brand-blue/50 hover:text-brand-blue transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-brand-blue"></span> rlawr24@gmail.com
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-24 relative z-10">
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-32">
+            <section data-aos="fade-right" class="interactive-el glass-panel p-10 rounded-xl border border-white/5 box-glow transition-all duration-500 group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-brand-blue transition-colors duration-500"></div>
+                <h3 class="text-2xl font-heading font-bold text-white uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <div class="w-2 h-2 bg-brand-blue rounded-full text-glow"></div>
+                    Professional Summary
+                </h3>
+                <p class="leading-relaxed mb-6 text-sm text-slate-400 font-sans">
+                    I am an esports operations leader focused on structure, standards, and performance-driven culture. I build and grow competitive organizations from the ground up into well-organized, high-performing teams using operational systems, leadership frameworks, and growth planning.
+                </p>
+                <p class="leading-relaxed text-sm text-slate-400 font-sans">
+                    My experience includes competitive operations, roster development, player management, media direction, organizational design, and branding strategy. I aim for Tier 1 standards, emphasizing long-term stability, accountability, and ongoing competitive success.
+                </p>
+            </section>
+
+            <section data-aos="fade-left" class="interactive-el glass-panel p-10 rounded-xl border border-white/5 box-glow transition-all duration-500 group relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-slate-800 group-hover:bg-brand-blue transition-colors duration-500"></div>
+                <h3 class="text-2xl font-heading font-bold text-white uppercase tracking-wider mb-6 flex items-center gap-3">
+                    <div class="w-2 h-2 bg-brand-blue rounded-full text-glow"></div>
+                    Core Focus Areas
+                </h3>
+                <ul class="space-y-4 font-heading text-lg tracking-wide text-slate-300">
+                    <li class="flex items-center gap-3 hover:text-brand-blue transition-colors"><span class="text-brand-blue">▹</span> Competitive Operations</li>
+                    <li class="flex items-center gap-3 hover:text-brand-blue transition-colors"><span class="text-brand-blue">▹</span> Staff Systems & Hierarchy</li>
+                    <li class="flex items-center gap-3 hover:text-brand-blue transition-colors"><span class="text-brand-blue">▹</span> Media & Brand Alignment</li>
+                    <li class="flex items-center gap-3 hover:text-brand-blue transition-colors"><span class="text-brand-blue">▹</span> Performance Culture</li>
+                    <li class="flex items-center gap-3 hover:text-brand-blue transition-colors"><span class="text-brand-blue">▹</span> Systems Implementation</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="mb-32">
+            <h3 data-aos="fade-up" class="text-4xl font-heading font-bold text-white uppercase tracking-widest text-center mb-20">
+                Combat <span class="text-brand-blue">Record</span>
+            </h3>
+            
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-[2px] before:timeline-line">
+                
+                <div data-aos="fade-up" data-aos-duration="800" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-brand-blue bg-brand-dark shadow-[0_0_15px_rgba(0,240,255,0.5)] text-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-transform group-hover:scale-125 group-hover:bg-brand-blue"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-8 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-2">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">Sarrow Esports</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Co-Owner</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-brand-blue tracking-[0.2em] uppercase bg-brand-blue/10 border border-brand-blue/30 px-3 py-1 rounded">Previous</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-400 font-sans">Promoted to an executive position after showing a positive impact on operations. Directed roster strategy, evaluated recruitment, and set performance standards. Managed scrim coordination, internal communication, and alignment between competitive and media departments. Implemented accountability frameworks.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="800" data-aos-offset="150" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-700 bg-brand-dark group-hover:border-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-all group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.5)]"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-8 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-2">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">Synex</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Founder / Head of Ops</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase bg-white/5 border border-white/10 px-3 py-1 rounded">Previous</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-400 font-sans">Designed and built the infrastructure across competitive, media, and promotions teams. Developed recruitment pipelines, onboarding systems, and internal communication processes to ease tensions between management and players. Led strategic social growth initiatives.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="800" data-aos-offset="150" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-700 bg-brand-dark group-hover:border-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-all group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.5)]"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-8 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-2">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">Fortral</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Founder</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase bg-white/5 border border-white/10 px-3 py-1 rounded">Previous</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-400 font-sans">Recruited and managed over 30 staff and competitive members. Established hierarchies, reporting structures, discipline systems, and long-term planning to support growth and operational stability.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="800" data-aos-offset="150" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-slate-700 bg-brand-dark group-hover:border-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-all group-hover:scale-125 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.5)]"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-8 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-2">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="text-2xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">Beneath Esports</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Head of Management</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase bg-white/5 border border-white/10 px-3 py-1 rounded">Previous</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-400 font-sans">Oversaw management operations and coordinated between departments. Contributed to performance standards, improved staff accountability systems, and supported overall organizational growth.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="800" data-aos-offset="150" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-800 bg-brand-dark group-hover:border-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-all group-hover:scale-150"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-6 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-1 opacity-75 group-hover:opacity-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">Chronic</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Management</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-600 tracking-[0.2em] uppercase">1 Month</span>
+                        </div>
+                        <p class="text-xs leading-relaxed text-slate-500 font-sans">Provided operational and community support, stayed engaged in internal communication, and assisted management as needed to ensure team continuity.</p>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="800" data-aos-offset="100" class="interactive-el relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer">
+                    <div class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-800 bg-brand-dark group-hover:border-brand-blue shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-all group-hover:scale-150"></div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] glass-panel p-6 rounded-xl border border-white/5 group-hover:border-brand-blue/50 transition-all duration-300 group-hover:-translate-y-1 opacity-75 group-hover:opacity-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white uppercase group-hover:text-brand-blue transition-colors">WTJ</h4>
+                                <span class="text-xs font-heading tracking-widest text-slate-400 uppercase">Operations</span>
+                            </div>
+                            <span class="text-[9px] font-bold text-slate-600 tracking-[0.2em] uppercase">2 Months</span>
+                        </div>
+                        <p class="text-xs leading-relaxed text-slate-500 font-sans">Helped with operational tasks behind the scenes, maintained consistent team communication, and supported coordination efforts to enhance workflow efficiency.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h3 data-aos="fade-up" class="text-3xl font-heading font-bold text-white uppercase tracking-widest text-center mb-12">
+                Operational <span class="text-brand-blue">Architecture</span>
+            </h3>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div data-aos="fade-up" data-aos-delay="0" class="interactive-el glass-panel p-8 rounded-xl border border-white/5 hover:-translate-y-2 hover:border-brand-blue transition-all duration-300 group cursor-pointer shadow-lg hover:shadow-[0_10px_30px_rgba(0,240,255,0.1)]">
+                    <h4 class="text-xl font-heading font-bold text-white uppercase mb-4 group-hover:text-brand-blue transition-colors border-b border-white/10 pb-4 group-hover:border-brand-blue/30">Competitive Ops</h4>
+                    <ul class="text-sm space-y-3 text-slate-400 font-medium font-sans">
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Roster construction & evaluation</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Scrim & practice coordination</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Expectation management</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Conflict resolution & mediation</li>
+                    </ul>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="interactive-el glass-panel p-8 rounded-xl border border-white/5 hover:-translate-y-2 hover:border-brand-blue transition-all duration-300 group cursor-pointer shadow-lg hover:shadow-[0_10px_30px_rgba(0,240,255,0.1)]">
+                    <h4 class="text-xl font-heading font-bold text-white uppercase mb-4 group-hover:text-brand-blue transition-colors border-b border-white/10 pb-4 group-hover:border-brand-blue/30">Leadership</h4>
+                    <ul class="text-sm space-y-3 text-slate-400 font-medium font-sans">
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Staff hierarchy development</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Department alignment</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Strategic growth planning</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Accountability frameworks</li>
+                    </ul>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="200" class="interactive-el glass-panel p-8 rounded-xl border border-white/5 hover:-translate-y-2 hover:border-brand-blue transition-all duration-300 group cursor-pointer shadow-lg hover:shadow-[0_10px_30px_rgba(0,240,255,0.1)]">
+                    <h4 class="text-xl font-heading font-bold text-white uppercase mb-4 group-hover:text-brand-blue transition-colors border-b border-white/10 pb-4 group-hover:border-brand-blue/30">Brand & PR</h4>
+                    <ul class="text-sm space-y-3 text-slate-400 font-medium font-sans">
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Social media strategy</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Player brand positioning</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Campaign management</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-blue mt-1">▹</span> Public communications</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Scroll Animations
+        AOS.init({
+            once: true, // Animations happen only once
+            offset: 80, // Offset (in px) from the original trigger point
+            easing: 'ease-out-cubic',
+        });
+
+        /* -----------------------------------------------------------------
+           WEB AUDIO API - Generating UI sounds directly in code
+        ----------------------------------------------------------------- */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playUiSound(type) {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'hover') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1800, audioCtx.currentTime + 0.03);
+                
+                gainNode.gain.setValueAtTime(0.015, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.03);
+            } 
+            else if (type === 'click') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+
+        /* -----------------------------------------------------------------
+           CUSTOM CURSOR LOGIC
+        ----------------------------------------------------------------- */
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            dot.style.left = `${mouseX}px`; dot.style.top = `${mouseY}px`;
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            ring.style.left = `${ringX}px`; ring.style.top = `${ringY}px`;
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        /* -----------------------------------------------------------------
+           EVENT LISTENERS (Audio & Cursor Hover Effects)
+        ----------------------------------------------------------------- */
+        const interactables = document.querySelectorAll('.interactive-el, a, button');
+        
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover');
+                playUiSound('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover');
+            });
+            el.addEventListener('mousedown', () => playUiSound('click'));
+        });
+
+        /* -----------------------------------------------------------------
+           ADMIN PANEL LOGIC (Ctrl + Y)
+        ----------------------------------------------------------------- */
+        const sidebar = document.getElementById('admin-sidebar');
+        const closeBtn = document.getElementById('close-sidebar');
+        const loginBtn = document.getElementById('admin-login-btn');
+        const codeInput = document.getElementById('admin-code');
+        const errorText = document.getElementById('admin-error');
+
+        // Toggle Sidebar
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+                e.preventDefault(); 
+                sidebar.classList.toggle('translate-x-full');
+                if (!sidebar.classList.contains('translate-x-full')) {
+                    setTimeout(() => codeInput.focus(), 300);
+                }
+            }
+        });
+
+        // Close Sidebar
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.add('translate-x-full');
+            errorText.classList.add('hidden');
+            codeInput.value = '';
+            playUiSound('click');
+        });
+
+        // Handle Login mockup (Redirect to your new admin.html)
+        loginBtn.addEventListener('click', () => {
+            playUiSound('click');
+            // Assuming this redirects to the admin page when they type their Vercel ENV code
+            // For now, it just flashes green and redirects for prototyping.
+            if (codeInput.value) {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.2s ease';
+                setTimeout(() => window.location.href = '/admin.html', 200);
+            } else {
+                errorText.classList.remove('hidden');
+                codeInput.classList.add('border-red-500');
+                setTimeout(() => codeInput.classList.remove('border-red-500'), 1000);
+            }
+        });
+
+        codeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loginBtn.click();
+        });
+    </script>
+</body>
+</html>
